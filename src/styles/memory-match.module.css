@@ -1,0 +1,284 @@
+/* Memory Match Game Styles */
+
+.memoryMatch {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* Game Header */
+.gameHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--surface-color, #f8f9fa);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.gameStats {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.statLabel {
+  font-size: 0.875rem;
+  color: var(--text-secondary, #6c757d);
+  font-weight: 500;
+}
+
+.statValue {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--text-primary, #212529);
+}
+
+.gameControls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.controlButton {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary-color, #007bff);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.controlButton:hover:not(:disabled) {
+  background: var(--primary-hover, #0056b3);
+  transform: translateY(-1px);
+}
+
+.controlButton:disabled {
+  background: var(--disabled-color, #6c757d);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Difficulty Selector */
+.difficultySelector {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--surface-color, #f8f9fa);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.selectorLabel {
+  font-weight: 500;
+  color: var(--text-primary, #212529);
+  white-space: nowrap;
+}
+
+.selectorDropdown {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color, #dee2e6);
+  border-radius: 4px;
+  background: white;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.selectorDropdown:focus {
+  outline: none;
+  border-color: var(--primary-color, #007bff);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.selectorDropdown:disabled {
+  background: var(--disabled-bg, #e9ecef);
+  cursor: not-allowed;
+}
+
+/* Game Messages */
+.gameMessage {
+  text-align: center;
+  padding: 1rem;
+  background: var(--info-bg, #d1ecf1);
+  border: 1px solid var(--info-border, #bee5eb);
+  border-radius: 8px;
+  color: var(--info-text, #0c5460);
+}
+
+.gameMessage p {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+/* Game Area */
+.gameArea {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  padding: 1rem;
+  background: var(--game-bg, #ffffff);
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  min-height: 400px;
+}
+
+/* Progress Container */
+.progressContainer {
+  padding: 1rem;
+  background: var(--surface-color, #f8f9fa);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progressLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary, #6c757d);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: var(--progress-bg, #e9ecef);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--success-color, #28a745), var(--success-light, #34ce57));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .memoryMatch {
+    padding: 0.5rem;
+    gap: 1rem;
+  }
+
+  .gameHeader {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.75rem;
+  }
+
+  .gameStats {
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .statItem {
+    min-width: 60px;
+  }
+
+  .statLabel {
+    font-size: 0.75rem;
+  }
+
+  .statValue {
+    font-size: 1rem;
+  }
+
+  .controlButton {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .difficultySelector {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .gameArea {
+    padding: 0.5rem;
+    min-height: 300px;
+  }
+
+  .gameMessage p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .gameStats {
+    gap: 0.75rem;
+  }
+
+  .statItem {
+    min-width: 50px;
+  }
+
+  .statLabel {
+    font-size: 0.7rem;
+  }
+
+  .statValue {
+    font-size: 0.9rem;
+  }
+
+  .gameArea {
+    min-height: 250px;
+  }
+}
+
+/* Animation for game completion */
+@keyframes celebrate {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.memoryMatch.gameComplete .progressFill {
+  animation: celebrate 0.6s ease-in-out;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .gameHeader,
+  .difficultySelector,
+  .progressContainer {
+    border: 2px solid var(--text-primary, #000);
+  }
+
+  .controlButton {
+    border: 2px solid var(--text-primary, #000);
+  }
+
+  .progressBar {
+    border: 1px solid var(--text-primary, #000);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .controlButton,
+  .progressFill {
+    transition: none;
+  }
+
+  .memoryMatch.gameComplete .progressFill {
+    animation: none;
+  }
+}

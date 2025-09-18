@@ -1,0 +1,416 @@
+/* ColorSequence game component styles */
+
+.colorSequence {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Game Header */
+.gameHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  padding: var(--spacing-md);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.gameStats {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.statLabel {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.statValue {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.gameControls {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.controlButton {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: var(--font-size-sm);
+}
+
+.controlButton:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.controlButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.controlButton:disabled {
+  background: var(--text-tertiary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Game Status Message */
+.gameMessage {
+  text-align: center;
+  padding: var(--spacing-md);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-primary);
+  max-width: 600px;
+  width: 100%;
+}
+
+.gameMessage p {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Game Area */
+.gameArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  width: 100%;
+  max-width: 600px;
+}
+
+.colorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+  max-width: 500px;
+  justify-items: center;
+}
+
+.colorButton {
+  transition: all var(--transition-fast);
+}
+
+/* Progress Indicator */
+.progressContainer {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.progressLabel {
+  text-align: center;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  border-radius: var(--radius-sm);
+  transition: width var(--transition-normal);
+  position: relative;
+}
+
+.progressFill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: progressShimmer 2s infinite;
+}
+
+@keyframes progressShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Instructions */
+.instructions {
+  max-width: 500px;
+  width: 100%;
+  padding: var(--spacing-lg);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.instructions h3 {
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--color-primary);
+  font-size: var(--font-size-lg);
+}
+
+.instructions ol {
+  margin: 0;
+  padding-left: var(--spacing-lg);
+  color: var(--text-secondary);
+}
+
+.instructions li {
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.5;
+}
+
+/* Debug Info */
+.debugInfo {
+  position: fixed;
+  bottom: var(--spacing-md);
+  right: var(--spacing-md);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  max-width: 300px;
+  z-index: var(--z-tooltip);
+}
+
+.debugInfo p {
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.debugInfo p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .colorSequence {
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  .gameHeader {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+
+  .gameStats {
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .gameControls {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .controlButton {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  .colorGrid {
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    max-width: 400px;
+  }
+
+  .gameMessage p {
+    font-size: var(--font-size-base);
+  }
+
+  .instructions {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .colorSequence {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+
+  .gameStats {
+    gap: var(--spacing-sm);
+  }
+
+  .statItem {
+    gap: 2px;
+  }
+
+  .statLabel {
+    font-size: var(--font-size-xs);
+  }
+
+  .statValue {
+    font-size: var(--font-size-lg);
+  }
+
+  .controlButton {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+  }
+
+  .colorGrid {
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm);
+    max-width: 300px;
+  }
+
+  .gameMessage p {
+    font-size: var(--font-size-sm);
+  }
+
+  .instructions h3 {
+    font-size: var(--font-size-base);
+  }
+
+  .instructions li {
+    font-size: var(--font-size-sm);
+  }
+
+  .debugInfo {
+    bottom: var(--spacing-sm);
+    right: var(--spacing-sm);
+    max-width: 250px;
+  }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+  .gameHeader,
+  .gameMessage,
+  .instructions {
+    border: 2px solid var(--border-primary);
+  }
+
+  .progressBar {
+    border: 1px solid var(--border-primary);
+  }
+
+  .controlButton {
+    border: 2px solid transparent;
+  }
+
+  .controlButton:focus-visible {
+    border-color: var(--color-primary);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .controlButton,
+  .colorButton,
+  .progressFill {
+    transition: none;
+  }
+
+  .controlButton:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .progressFill::after {
+    animation: none;
+  }
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .debugInfo {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* Animation for game state transitions */
+.gameArea {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading state for color grid */
+.colorGrid:empty::before {
+  content: 'Loading colors...';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Accessibility improvements */
+.colorSequence:focus-within .colorGrid {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
+}
+
+/* Print styles */
+@media print {
+  .debugInfo,
+  .gameControls {
+    display: none;
+  }
+  
+  .colorSequence {
+    background: white;
+    color: black;
+  }
+}

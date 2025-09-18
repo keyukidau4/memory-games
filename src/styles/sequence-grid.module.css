@@ -1,0 +1,159 @@
+/* SequenceGrid component styles */
+
+.sequenceGrid {
+  display: grid;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Dynamic grid layout based on CSS custom properties */
+.sequenceGrid {
+  grid-template-rows: repeat(var(--grid-rows, 3), 1fr);
+  grid-template-columns: repeat(var(--grid-cols, 3), 1fr);
+}
+
+/* Common grid sizes */
+.grid3x3 {
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 300px;
+}
+
+.grid4x4 {
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 400px;
+}
+
+.grid5x5 {
+  grid-template-rows: repeat(5, 1fr);
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 500px;
+}
+
+.grid2x3 {
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 300px;
+}
+
+.grid3x4 {
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 400px;
+}
+
+/* Grid states */
+.gridInputPhase {
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2), var(--shadow-md);
+}
+
+.gridPlaybackPhase {
+  border: 2px solid var(--color-secondary);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2), var(--shadow-md);
+}
+
+.gridDisabled {
+  opacity: 0.6;
+  pointer-events: none;
+  filter: grayscale(0.3);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .sequenceGrid {
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+  
+  .grid3x3 {
+    max-width: 250px;
+  }
+  
+  .grid4x4 {
+    max-width: 320px;
+  }
+  
+  .grid5x5 {
+    max-width: 400px;
+  }
+  
+  .grid2x3 {
+    max-width: 250px;
+  }
+  
+  .grid3x4 {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sequenceGrid {
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm);
+  }
+  
+  .grid3x3 {
+    max-width: 200px;
+  }
+  
+  .grid4x4 {
+    max-width: 260px;
+  }
+  
+  .grid5x5 {
+    max-width: 320px;
+  }
+  
+  .grid2x3 {
+    max-width: 200px;
+  }
+  
+  .grid3x4 {
+    max-width: 260px;
+  }
+}
+
+/* Animation for grid state transitions */
+.sequenceGrid {
+  transition: border-color var(--transition-normal), 
+              box-shadow var(--transition-normal),
+              opacity var(--transition-normal);
+}
+
+/* Focus management for accessibility */
+.sequenceGrid:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .sequenceGrid {
+    border-width: 3px;
+  }
+  
+  .gridInputPhase {
+    border-color: var(--color-primary);
+    background-color: rgba(59, 130, 246, 0.05);
+  }
+  
+  .gridPlaybackPhase {
+    border-color: var(--color-secondary);
+    background-color: rgba(16, 185, 129, 0.05);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .sequenceGrid {
+    transition: none;
+  }
+}

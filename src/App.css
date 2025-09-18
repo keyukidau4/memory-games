@@ -1,0 +1,326 @@
+/* App-specific styles */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.app-header {
+  background: #2c3e50;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.app-nav {
+  display: flex;
+  gap: 1rem;
+}
+
+.app-nav button {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.app-nav button:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.app-nav button.active {
+  background: rgba(255,255,255,0.2);
+  border-color: white;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  opacity: 0;
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading state */
+.app-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 1rem;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error states */
+.app-error,
+.error-boundary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+.app-error h2,
+.error-boundary h2 {
+  color: #e74c3c;
+  margin: 0;
+}
+
+.app-error button,
+.error-boundary button {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s ease;
+}
+
+.app-error button:hover,
+.error-boundary button:hover {
+  background: #2980b9;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .app-main {
+    max-width: 100%;
+    padding: clamp(1rem, 3vw, 1.5rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: clamp(0.5rem, 2vw, 0.75rem) clamp(0.75rem, 3vw, 1rem);
+    flex-direction: column;
+    gap: clamp(0.5rem, 2vw, 0.75rem);
+  }
+  
+  .app-header h1 {
+    font-size: clamp(1.125rem, 4vw, 1.25rem);
+  }
+  
+  .app-main {
+    padding: clamp(0.5rem, 2vw, 0.75rem);
+  }
+  
+  .app-nav {
+    width: 100%;
+    justify-content: center;
+    gap: clamp(0.5rem, 2vw, 0.75rem);
+    flex-wrap: wrap;
+  }
+  
+  .app-nav button {
+    flex: 1;
+    min-width: 100px;
+    max-width: 140px;
+    padding: clamp(0.5rem, 2vw, 0.6rem) clamp(0.6rem, 2vw, 0.8rem);
+    font-size: clamp(0.8rem, 2.5vw, 0.875rem);
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: clamp(0.4rem, 1.5vw, 0.5rem);
+    gap: clamp(0.4rem, 1.5vw, 0.5rem);
+  }
+  
+  .app-header h1 {
+    font-size: clamp(1rem, 3.5vw, 1.125rem);
+  }
+  
+  .app-main {
+    padding: clamp(0.4rem, 1.5vw, 0.5rem);
+  }
+  
+  .app-nav {
+    gap: clamp(0.4rem, 1.5vw, 0.5rem);
+  }
+  
+  .app-nav button {
+    padding: clamp(0.6rem, 2vw, 0.75rem) clamp(0.8rem, 2.5vw, 1rem);
+    font-size: clamp(0.75rem, 2vw, 0.8rem);
+    min-height: 48px;
+    min-width: 80px;
+    max-width: 120px;
+  }
+  
+  /* Improve loading and error states for mobile */
+  .app-loading,
+  .app-error,
+  .error-boundary {
+    padding: clamp(0.75rem, 3vw, 1rem);
+    min-height: 60vh;
+  }
+  
+  .loading-spinner {
+    width: clamp(28px, 8vw, 32px);
+    height: clamp(28px, 8vw, 32px);
+    border-width: clamp(2px, 0.5vw, 3px);
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 320px) {
+  .app-nav button {
+    min-width: 70px;
+    max-width: 100px;
+    font-size: 0.7rem;
+    padding: 0.6rem 0.5rem;
+  }
+  
+  .app-header h1 {
+    font-size: 1rem;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (orientation: landscape) and (max-height: 500px) {
+  .app-header {
+    padding: 0.4rem 1rem;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  .app-header h1 {
+    font-size: 1rem;
+  }
+  
+  .app-nav {
+    width: auto;
+    gap: 0.5rem;
+  }
+  
+  .app-nav button {
+    min-width: 80px;
+    max-width: 100px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.75rem;
+    min-height: 36px;
+  }
+  
+  .app-main {
+    padding: 0.5rem;
+  }
+}
+
+/* Game view styles */
+.game-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Allow flex children to shrink */
+  opacity: 0;
+  animation: slideInFromRight 0.3s ease-out forwards;
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.game-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.game-not-found h2 {
+  color: #e74c3c;
+  margin: 0;
+}
+
+.game-not-found button {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s ease;
+}
+
+.game-not-found button:hover {
+  background: #2980b9;
+}
+
+/* Touch-friendly interactions */
+@media (hover: none) and (pointer: coarse) {
+  .app-nav button:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.5);
+  }
+  
+  .app-nav button:active {
+    background: rgba(255,255,255,0.2);
+    transform: scale(0.98);
+  }
+  
+  .app-error button:active,
+  .error-boundary button:active,
+  .game-not-found button:active {
+    transform: scale(0.98);
+  }
+}

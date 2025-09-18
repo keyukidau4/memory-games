@@ -1,0 +1,216 @@
+/* SequenceButton component styles with highlight animations */
+
+.sequenceButton {
+  position: relative;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--transition-fast);
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-hover));
+  color: white;
+  font-weight: 600;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.sequenceButton:hover:not(.buttonDisabled):not(.buttonInactive) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.sequenceButton:active:not(.buttonDisabled):not(.buttonInactive) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.sequenceButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.buttonInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+}
+
+.buttonContent {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Highlight animation */
+.buttonHighlighted {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), var(--shadow-lg);
+  animation: highlightPulse var(--highlight-duration, 600ms) ease-in-out;
+}
+
+.buttonHighlighted::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  animation: highlightRipple var(--highlight-duration, 600ms) ease-out;
+  border-radius: inherit;
+}
+
+/* Button sizes */
+.buttonSmall {
+  width: 50px;
+  height: 50px;
+  font-size: 0.9rem;
+}
+
+.buttonMedium {
+  width: 70px;
+  height: 70px;
+  font-size: 1.2rem;
+}
+
+.buttonLarge {
+  width: 90px;
+  height: 90px;
+  font-size: 1.5rem;
+}
+
+/* Button states */
+.buttonInactive {
+  background: linear-gradient(135deg, var(--color-muted), var(--color-muted-hover));
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.buttonInactive:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.buttonDisabled {
+  background: linear-gradient(135deg, var(--color-muted), var(--color-muted-hover));
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.buttonDisabled:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Animations */
+@keyframes highlightPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(59, 130, 246, 0.6), var(--shadow-sm);
+  }
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.8), var(--shadow-lg);
+  }
+  100% {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), var(--shadow-lg);
+  }
+}
+
+@keyframes highlightRipple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Click feedback animation */
+.sequenceButton:active:not(.buttonDisabled):not(.buttonInactive) .buttonContent {
+  animation: clickFeedback 0.15s ease-out;
+}
+
+@keyframes clickFeedback {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .buttonSmall {
+    width: 45px;
+    height: 45px;
+    font-size: 0.8rem;
+  }
+  
+  .buttonMedium {
+    width: 60px;
+    height: 60px;
+    font-size: 1rem;
+  }
+  
+  .buttonLarge {
+    width: 75px;
+    height: 75px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .buttonSmall {
+    width: 40px;
+    height: 40px;
+    font-size: 0.7rem;
+  }
+  
+  .buttonMedium {
+    width: 50px;
+    height: 50px;
+    font-size: 0.9rem;
+  }
+  
+  .buttonLarge {
+    width: 65px;
+    height: 65px;
+    font-size: 1.1rem;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .sequenceButton {
+    border: 2px solid var(--border-primary);
+  }
+  
+  .buttonHighlighted {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .sequenceButton {
+    transition: none;
+  }
+  
+  .buttonHighlighted {
+    animation: none;
+    transform: scale(1.05);
+  }
+  
+  .buttonHighlighted::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,241 @@
+/* Performance Chart Styles */
+.performance-chart {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.performance-chart.empty,
+.performance-chart.single-point {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 200px;
+  color: var(--color-text-secondary);
+}
+
+.single-value {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  border-radius: var(--border-radius);
+  font-weight: 600;
+}
+
+/* Chart Header */
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.chart-legend {
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.legend-color {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legend-color.dashed {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent 3px,
+    currentColor 3px,
+    currentColor 6px
+  );
+  background-color: transparent;
+}
+
+.chart-stats {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.chart-stats span {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--color-background);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+}
+
+/* Chart Container */
+.chart-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: var(--spacing-lg);
+}
+
+.chart-canvas {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  background: var(--color-background);
+}
+
+/* Chart Insights */
+.chart-insights {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--spacing-lg);
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.insight-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  background: var(--color-background);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+}
+
+.insight-label {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.insight-value {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.insight-value.positive {
+  color: var(--color-success);
+}
+
+.insight-value.negative {
+  color: var(--color-error);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .performance-chart {
+    padding: var(--spacing-md);
+  }
+
+  .chart-header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: flex-start;
+  }
+
+  .chart-legend {
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+  }
+
+  .chart-stats {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+  }
+
+  .chart-stats span {
+    font-size: 0.8rem;
+    padding: var(--spacing-xs);
+  }
+
+  .insights-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+  }
+
+  .insight-item {
+    padding: var(--spacing-sm);
+  }
+
+  .insight-value {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-header {
+    align-items: center;
+    text-align: center;
+  }
+
+  .chart-legend {
+    justify-content: center;
+  }
+
+  .chart-stats {
+    justify-content: center;
+  }
+
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insight-item {
+    text-align: center;
+  }
+}
+
+/* Chart Loading Animation */
+@keyframes chartLoad {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chart-container {
+  animation: chartLoad 0.5s ease-out;
+}
+
+/* Chart Hover Effects */
+.chart-canvas:hover {
+  cursor: crosshair;
+}
+
+/* Print Styles */
+@media print {
+  .performance-chart {
+    break-inside: avoid;
+    border: 1px solid #000;
+  }
+
+  .chart-canvas {
+    border: 1px solid #000;
+  }
+
+  .chart-stats span {
+    border: 1px solid #000;
+  }
+}

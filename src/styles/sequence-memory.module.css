@@ -1,0 +1,343 @@
+/* SequenceMemory component styles */
+
+.sequenceMemory {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+}
+
+/* Game Header */
+.gameHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.gameStats {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.statLabel {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.gameControls {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.controlButton {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--color-secondary);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.controlButton:hover:not(:disabled) {
+  background-color: var(--color-secondary-hover);
+  transform: translateY(-1px);
+}
+
+.controlButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.controlButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Difficulty Selector */
+.difficultySelector {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.selectorLabel {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.selectorDropdown {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.selectorDropdown:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.selectorDropdown:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.selectorDropdown:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Game Status Message */
+.gameMessage {
+  text-align: center;
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gameMessage p {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Game Area */
+.gameArea {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+/* Progress Container */
+.progressContainer {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.progressLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-muted);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+  border-radius: var(--radius-sm);
+  transition: width var(--transition-normal);
+}
+
+/* Debug Info (development only) */
+.debugInfo {
+  position: fixed;
+  bottom: var(--spacing-md);
+  left: var(--spacing-md);
+  padding: var(--spacing-sm);
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-family: monospace;
+  font-size: 0.75rem;
+  max-width: 300px;
+  z-index: 1000;
+}
+
+.debugInfo p {
+  margin: var(--spacing-xs) 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sequenceMemory {
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  .gameHeader {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm);
+  }
+
+  .gameStats {
+    gap: var(--spacing-md);
+    justify-content: center;
+  }
+
+  .statItem {
+    gap: var(--spacing-xs);
+  }
+
+  .statLabel {
+    font-size: 0.75rem;
+  }
+
+  .statValue {
+    font-size: 1.25rem;
+  }
+
+  .controlButton {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.875rem;
+  }
+
+  .difficultySelector {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    text-align: center;
+  }
+
+  .gameMessage p {
+    font-size: 1rem;
+  }
+
+  .gameArea {
+    min-height: 300px;
+  }
+
+  .progressContainer {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .sequenceMemory {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+
+  .gameStats {
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+  }
+
+  .statValue {
+    font-size: 1.125rem;
+  }
+
+  .gameMessage {
+    min-height: 50px;
+    padding: var(--spacing-sm);
+  }
+
+  .gameMessage p {
+    font-size: 0.875rem;
+  }
+
+  .gameArea {
+    min-height: 250px;
+  }
+
+  .debugInfo {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin-top: var(--spacing-md);
+  }
+}
+
+/* Animation for status changes */
+.gameMessage {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .gameHeader,
+  .difficultySelector,
+  .gameMessage,
+  .progressContainer {
+    border: 2px solid var(--border-primary);
+  }
+
+  .controlButton {
+    border: 2px solid var(--color-secondary);
+  }
+
+  .selectorDropdown {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .controlButton,
+  .selectorDropdown,
+  .progressFill,
+  .gameMessage {
+    transition: none;
+  }
+
+  .gameMessage {
+    animation: none;
+  }
+
+  .controlButton:hover:not(:disabled) {
+    transform: none;
+  }
+}

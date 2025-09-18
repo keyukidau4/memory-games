@@ -1,0 +1,252 @@
+/* Lazy loading styles */
+.game-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 2rem;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.game-loading .loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.game-loading p {
+  font-size: 1.1rem;
+  color: #666;
+  margin: 0;
+}
+
+.loading-progress {
+  width: 100%;
+  max-width: 300px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background-color: #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  border-radius: 2px;
+  animation: progress-fill 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes progress-fill {
+  0% { width: 0%; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
+
+/* Lazy load error styles */
+.lazy-load-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 2rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+.lazy-load-error h3 {
+  color: #e74c3c;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.lazy-load-error p {
+  color: #666;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.error-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.retry-button,
+.reload-button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.retry-button {
+  background: #3498db;
+  color: white;
+}
+
+.retry-button:hover {
+  background: #2980b9;
+}
+
+.reload-button {
+  background: #95a5a6;
+  color: white;
+}
+
+.reload-button:hover {
+  background: #7f8c8d;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .game-loading {
+    min-height: 300px;
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+
+  .game-loading .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
+  }
+
+  .game-loading p {
+    font-size: 1rem;
+  }
+
+  .loading-progress {
+    max-width: 250px;
+  }
+
+  .lazy-load-error {
+    min-height: 300px;
+    padding: 1.5rem;
+  }
+
+  .lazy-load-error h3 {
+    font-size: 1.3rem;
+  }
+
+  .error-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .retry-button,
+  .reload-button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-loading {
+    min-height: 250px;
+    padding: 1rem;
+  }
+
+  .game-loading .loading-spinner {
+    width: 32px;
+    height: 32px;
+    border-width: 2px;
+  }
+
+  .game-loading p {
+    font-size: 0.9rem;
+  }
+
+  .loading-progress {
+    max-width: 200px;
+  }
+
+  .lazy-load-error {
+    min-height: 250px;
+    padding: 1rem;
+  }
+
+  .lazy-load-error h3 {
+    font-size: 1.2rem;
+  }
+
+  .lazy-load-error p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Smooth transitions */
+.game-loading,
+.lazy-load-error {
+  opacity: 0;
+  animation: fadeIn 0.3s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .game-loading .loading-spinner {
+    border-color: #000;
+    border-top-color: #0066cc;
+  }
+
+  .progress-bar {
+    background-color: #ccc;
+    border: 1px solid #000;
+  }
+
+  .progress-fill {
+    background: #0066cc;
+  }
+
+  .retry-button {
+    background: #0066cc;
+    border: 2px solid #000;
+  }
+
+  .reload-button {
+    background: #666;
+    border: 2px solid #000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .game-loading .loading-spinner {
+    animation: none;
+    border-top-color: #3498db;
+  }
+
+  .progress-fill {
+    animation: none;
+    width: 100%;
+  }
+
+  .game-loading,
+  .lazy-load-error {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

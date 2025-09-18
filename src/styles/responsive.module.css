@@ -1,0 +1,493 @@
+/* Responsive Design Utilities */
+
+/* Container utilities */
+.responsiveContainer {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.responsiveContainerFluid {
+  width: 100%;
+  padding: 0 var(--spacing-md);
+}
+
+/* Mobile-first container */
+.mobileContainer {
+  width: 100%;
+  padding: 0 var(--spacing-sm);
+  margin: 0 auto;
+}
+
+/* Tablet container */
+.tabletContainer {
+  width: 100%;
+  max-width: 768px;
+  padding: 0 var(--spacing-md);
+  margin: 0 auto;
+}
+
+/* Desktop container */
+.desktopContainer {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 var(--spacing-lg);
+  margin: 0 auto;
+}
+
+/* Flexible grid system */
+.responsiveGrid {
+  display: grid;
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+.responsiveGridAuto {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.responsiveGridFixed2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.responsiveGridFixed3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.responsiveGridFixed4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Game-specific responsive grids */
+.gameGridResponsive {
+  display: grid;
+  gap: clamp(0.25rem, 1vw, 0.75rem);
+  width: 100%;
+  max-width: min(600px, 95vw);
+  margin: 0 auto;
+  padding: clamp(0.5rem, 2vw, 1rem);
+}
+
+.gameGrid2x2Responsive {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: min(350px, 95vw);
+  aspect-ratio: 1;
+}
+
+.gameGrid3x3Responsive {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: min(400px, 95vw);
+  aspect-ratio: 1;
+}
+
+.gameGrid4x4Responsive {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: min(450px, 95vw);
+  aspect-ratio: 1;
+}
+
+.gameGrid6x6Responsive {
+  grid-template-columns: repeat(6, 1fr);
+  max-width: min(500px, 95vw);
+  aspect-ratio: 1;
+}
+
+/* Adaptive grid system for different screen sizes */
+.gameGridAdaptive {
+  display: grid;
+  gap: clamp(0.25rem, 1vw, 0.75rem);
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(0.5rem, 2vw, 1rem);
+}
+
+/* Memory Match specific responsive grids */
+.memoryGrid4x4 {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: min(400px, 90vw);
+}
+
+.memoryGrid6x6 {
+  grid-template-columns: repeat(6, 1fr);
+  max-width: min(480px, 90vw);
+}
+
+.memoryGrid8x8 {
+  grid-template-columns: repeat(8, 1fr);
+  max-width: min(560px, 90vw);
+}
+
+/* Sequence game grids */
+.sequenceGrid3x3 {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: min(300px, 85vw);
+}
+
+.sequenceGrid4x4 {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: min(350px, 85vw);
+}
+
+.sequenceGrid5x5 {
+  grid-template-columns: repeat(5, 1fr);
+  max-width: min(400px, 85vw);
+}
+
+/* Touch-friendly elements */
+.touchTarget {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.touchTargetLarge {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+/* Responsive text utilities */
+.textResponsive {
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+}
+
+.textResponsiveLg {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+}
+
+.textResponsiveXl {
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+}
+
+.textResponsive2xl {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+/* Responsive spacing */
+.spacingResponsive {
+  padding: clamp(0.5rem, 2vw, 1rem);
+}
+
+.spacingResponsiveLg {
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.gapResponsive {
+  gap: clamp(0.5rem, 2vw, 1rem);
+}
+
+.gapResponsiveSm {
+  gap: clamp(0.25rem, 1vw, 0.5rem);
+}
+
+/* Layout utilities */
+.flexResponsive {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.flexResponsiveColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.flexResponsiveCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+/* Visibility utilities */
+.hideOnMobile {
+  display: block;
+}
+
+.hideOnTablet {
+  display: block;
+}
+
+.hideOnDesktop {
+  display: none;
+}
+
+.showOnMobile {
+  display: none;
+}
+
+.showOnTablet {
+  display: none;
+}
+
+.showOnDesktop {
+  display: block;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1200px) {
+  .responsiveContainer,
+  .desktopContainer {
+    padding: 0 var(--spacing-md);
+  }
+  
+  .responsiveGridFixed4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Large screen game grid adjustments */
+  .memoryGrid8x8 {
+    grid-template-columns: repeat(6, 1fr);
+    max-width: min(480px, 90vw);
+  }
+  
+  .sequenceGrid5x5 {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: min(350px, 85vw);
+  }
+}
+
+@media (max-width: 768px) {
+  .responsiveContainer,
+  .responsiveContainerFluid,
+  .tabletContainer {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .responsiveGrid {
+    gap: var(--spacing-sm);
+  }
+  
+  .responsiveGridFixed3,
+  .responsiveGridFixed4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .responsiveGridAuto {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Game grid adjustments for tablet */
+  .gameGrid4x4Responsive,
+  .memoryGrid4x4 {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: min(350px, 90vw);
+  }
+  
+  .gameGrid6x6Responsive,
+  .memoryGrid6x6 {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: min(400px, 90vw);
+  }
+  
+  .memoryGrid8x8 {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: min(400px, 90vw);
+  }
+  
+  .sequenceGrid4x4 {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: min(300px, 85vw);
+  }
+  
+  .sequenceGrid5x5 {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: min(300px, 85vw);
+  }
+  
+  /* Layout adjustments */
+  .flexResponsive {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  /* Visibility adjustments */
+  .hideOnMobile {
+    display: none;
+  }
+  
+  .showOnMobile {
+    display: block;
+  }
+  
+  .hideOnTablet {
+    display: block;
+  }
+  
+  .showOnTablet {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .responsiveContainer,
+  .responsiveContainerFluid,
+  .mobileContainer {
+    padding: 0 var(--spacing-xs);
+  }
+  
+  .responsiveGrid {
+    gap: var(--spacing-xs);
+  }
+  
+  .responsiveGridFixed2,
+  .responsiveGridFixed3,
+  .responsiveGridFixed4 {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Mobile game grid adjustments */
+  .gameGrid3x3Responsive,
+  .sequenceGrid3x3 {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: min(280px, 90vw);
+  }
+  
+  .gameGrid4x4Responsive,
+  .memoryGrid4x4,
+  .sequenceGrid4x4 {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: min(300px, 90vw);
+  }
+  
+  .gameGrid6x6Responsive,
+  .memoryGrid6x6 {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: min(320px, 90vw);
+  }
+  
+  .memoryGrid8x8 {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: min(320px, 90vw);
+  }
+  
+  .sequenceGrid5x5 {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: min(280px, 85vw);
+  }
+  
+  /* Touch target adjustments */
+  .touchTarget,
+  .touchTargetLarge {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  /* Ensure minimum touch target size for game elements */
+  .gameGridResponsive > *,
+  .gameGridAdaptive > * {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Tablet-specific styles */
+@media (min-width: 481px) and (max-width: 768px) {
+  .gameGrid4x4Responsive {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .gameGrid6x6Responsive {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .responsiveGridFixed4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .hideOnTablet {
+    display: none;
+  }
+  
+  .showOnTablet {
+    display: block;
+  }
+}
+
+/* Large screen optimizations */
+@media (min-width: 1201px) {
+  .responsiveContainer {
+    max-width: 1400px;
+  }
+  
+  .gameGridResponsive {
+    max-width: min(700px, 95vw);
+  }
+}
+
+/* High DPI screen adjustments */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .gameGridResponsive {
+    gap: clamp(0.375rem, 1.2vw, 0.875rem);
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+  .gameGridResponsive {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  
+  .flexResponsiveColumn {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* Touch device specific styles */
+@media (hover: none) and (pointer: coarse) {
+  .touchTarget,
+  .touchTargetLarge {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  /* Ensure all interactive elements meet touch requirements */
+  .gameGridResponsive > *,
+  .gameGridAdaptive > *,
+  .memoryGrid4x4 > *,
+  .memoryGrid6x6 > *,
+  .memoryGrid8x8 > *,
+  .sequenceGrid3x3 > *,
+  .sequenceGrid4x4 > *,
+  .sequenceGrid5x5 > * {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  /* Remove hover effects on touch devices */
+  .gameGridResponsive > *,
+  .gameGridAdaptive > * {
+    transition: transform 0.1s ease;
+  }
+  
+  .gameGridResponsive > *:active,
+  .gameGridAdaptive > *:active {
+    transform: scale(0.95);
+  }
+  
+  /* Enhanced touch feedback for game elements */
+  .gameGridResponsive > *:active,
+  .gameGridAdaptive > *:active {
+    background-color: var(--bg-tertiary);
+    border-color: var(--color-primary);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .gameGridResponsive > *,
+  .touchTarget,
+  .touchTargetLarge {
+    transition: none;
+  }
+  
+  .gameGridResponsive > *:active {
+    transform: none;
+  }
+}

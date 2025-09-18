@@ -1,0 +1,497 @@
+/* Game-specific styles using CSS modules */
+
+/* Memory Match Game */
+.memoryCard {
+  aspect-ratio: 1;
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.memoryCard:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.memoryCardFlipped {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.memoryCardMatched {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: white;
+  cursor: default;
+}
+
+.memoryCardContent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  transition: transform var(--transition-fast);
+}
+
+.memoryCardBack {
+  background-color: var(--bg-tertiary);
+}
+
+.memoryCardFront {
+  transform: rotateY(180deg);
+}
+
+.memoryCardFlipped .memoryCardBack {
+  transform: rotateY(180deg);
+}
+
+.memoryCardFlipped .memoryCardFront {
+  transform: rotateY(0deg);
+}
+
+/* Sequence Memory Game */
+.sequenceButton {
+  aspect-ratio: 1;
+  background-color: var(--bg-secondary);
+  border: 3px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  position: relative;
+}
+
+.sequenceButton:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--color-primary);
+}
+
+.sequenceButtonActive {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 0 20px rgba(100, 108, 255, 0.5);
+}
+
+.sequenceButtonPressed {
+  transform: scale(0.95);
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+}
+
+/* Color Sequence Game */
+.colorButton {
+  aspect-ratio: 1;
+  border: 3px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.colorButton:hover {
+  border-color: white;
+  box-shadow: var(--shadow-lg);
+}
+
+.colorButtonActive {
+  border-color: white;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+  transform: scale(1.05);
+}
+
+.colorButtonRed {
+  background-color: #ff4444;
+}
+
+.colorButtonBlue {
+  background-color: #4444ff;
+}
+
+.colorButtonGreen {
+  background-color: #44ff44;
+}
+
+.colorButtonYellow {
+  background-color: #ffff44;
+}
+
+.colorButtonPurple {
+  background-color: #ff44ff;
+}
+
+.colorButtonOrange {
+  background-color: #ff8844;
+}
+
+/* Sound Memory Game */
+.soundButton {
+  aspect-ratio: 1;
+  background-color: var(--bg-secondary);
+  border: 3px solid var(--border-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.soundButton:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--color-primary);
+}
+
+.soundButtonActive {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+  box-shadow: 0 0 20px rgba(100, 108, 255, 0.5);
+  animation: soundPulse 0.3s ease-out;
+}
+
+@keyframes soundPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.soundIcon {
+  font-size: var(--font-size-xl);
+}
+
+/* Pattern Tap Game */
+.patternBox {
+  aspect-ratio: 1;
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.patternBox:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--color-primary);
+}
+
+.patternBoxHighlighted {
+  background-color: var(--color-warning);
+  border-color: var(--color-warning);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+}
+
+.patternBoxSelected {
+  background-color: var(--color-info);
+  border-color: var(--color-info);
+  color: white;
+}
+
+/* Number Recall Game */
+.numberDisplay {
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  text-align: center;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.numberSequence {
+  font-size: var(--font-size-4xl);
+  font-weight: 700;
+  font-family: var(--font-family-mono);
+  color: var(--text-primary);
+  letter-spacing: 0.1em;
+}
+
+.numberInput {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-size: var(--font-size-xl);
+  font-family: var(--font-family-mono);
+  text-align: center;
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.numberInput:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+/* Word Memory Game */
+.wordList {
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+.wordItem {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-primary);
+}
+
+.wordInput {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-size: var(--font-size-lg);
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.wordInput:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.wordOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.wordOption {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.wordOption:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--color-primary);
+}
+
+.wordOptionSelected {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+/* Game completion states */
+.gameComplete {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-success);
+}
+
+.gameCompleteTitle {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-success);
+  margin-bottom: var(--spacing-md);
+}
+
+.gameCompleteStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--spacing-md);
+  margin: var(--spacing-lg) 0;
+}
+
+.gameCompleteStat {
+  text-align: center;
+}
+
+.gameCompleteStatValue {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.gameCompleteStatLabel {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* Game over states */
+.gameOver {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-error);
+}
+
+.gameOverTitle {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-error);
+  margin-bottom: var(--spacing-md);
+}
+
+/* Responsive adjustments for games */
+@media (max-width: 768px) {
+  .numberSequence {
+    font-size: clamp(var(--font-size-xl), 4vw, var(--font-size-2xl));
+  }
+  
+  .wordItem {
+    font-size: clamp(var(--font-size-base), 3vw, var(--font-size-lg));
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .gameCompleteStats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+  }
+  
+  .numberDisplay {
+    min-height: 150px;
+    padding: var(--spacing-lg);
+  }
+  
+  .wordList {
+    min-height: 250px;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-sm);
+  }
+  
+  .wordOptions {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .numberSequence {
+    font-size: clamp(var(--font-size-lg), 3.5vw, var(--font-size-xl));
+    letter-spacing: 0.05em;
+  }
+  
+  .wordItem {
+    font-size: clamp(var(--font-size-sm), 2.5vw, var(--font-size-base));
+    padding: var(--spacing-xs);
+  }
+  
+  .gameCompleteStats {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
+  }
+  
+  .numberDisplay {
+    min-height: 120px;
+    padding: var(--spacing-md);
+  }
+  
+  .wordList {
+    min-height: 200px;
+    padding: var(--spacing-md);
+    gap: var(--spacing-xs);
+  }
+  
+  .wordOptions {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
+  }
+  
+  .wordOption {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+  }
+  
+  .numberInput,
+  .wordInput {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-base);
+  }
+}
+
+/* Touch-friendly game elements */
+@media (hover: none) and (pointer: coarse) {
+  .memoryCard,
+  .sequenceButton,
+  .colorButton,
+  .soundButton,
+  .patternBox {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  .wordOption {
+    min-height: 44px;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  /* Remove hover effects and add active states */
+  .memoryCard:hover,
+  .sequenceButton:hover,
+  .colorButton:hover,
+  .soundButton:hover,
+  .patternBox:hover {
+    transform: none;
+  }
+  
+  .memoryCard:active,
+  .sequenceButton:active,
+  .colorButton:active,
+  .soundButton:active,
+  .patternBox:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (orientation: landscape) and (max-height: 500px) {
+  .numberDisplay {
+    min-height: 100px;
+  }
+  
+  .wordList {
+    min-height: 150px;
+  }
+  
+  .gameCompleteStats {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+}

@@ -1,0 +1,324 @@
+/* Word Display Component Styles */
+
+.wordDisplay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  color: white;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.wordDisplay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Size Variants */
+.displaySmall {
+  padding: 1.5rem;
+  max-width: 400px;
+}
+
+.displayMedium {
+  padding: 2rem;
+  max-width: 600px;
+}
+
+.displayLarge {
+  padding: 2.5rem;
+  max-width: 800px;
+}
+
+/* Animation Speed Variants */
+.animationSlow .wordItem {
+  animation-duration: 1.2s;
+}
+
+.animationNormal .wordItem {
+  animation-duration: 0.8s;
+}
+
+.animationFast .wordItem {
+  animation-duration: 0.5s;
+}
+
+/* Layout Variants */
+.layoutList .wordsContainer {
+  flex-direction: column;
+  align-items: center;
+}
+
+.layoutGrid .wordsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  justify-items: center;
+}
+
+/* Header */
+.displayHeader {
+  width: 100%;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.displayTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.displaySmall .displayTitle {
+  font-size: 1.25rem;
+}
+
+.displayLarge .displayTitle {
+  font-size: 1.75rem;
+}
+
+/* Progress Bar */
+.progressBar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #8BC34A);
+  border-radius: 3px;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+/* Words Container */
+.wordsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  min-height: 200px;
+  width: 100%;
+}
+
+.displaySmall .wordsContainer {
+  min-height: 150px;
+  gap: 0.75rem;
+}
+
+.displayLarge .wordsContainer {
+  min-height: 250px;
+  gap: 1.25rem;
+}
+
+/* Word Items */
+.wordItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  animation: wordFadeIn 0.8s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+}
+
+.displaySmall .wordItem {
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+}
+
+.displayLarge .wordItem {
+  padding: 1.25rem 2rem;
+  border-radius: 14px;
+}
+
+.displayAnimating .wordItem {
+  animation-play-state: running;
+}
+
+.wordText {
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.displaySmall .wordText {
+  font-size: 1.1rem;
+}
+
+.displayLarge .wordText {
+  font-size: 1.4rem;
+}
+
+.wordCategory {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 0.25rem;
+  font-style: italic;
+}
+
+/* Footer */
+.displayFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.wordCount {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.timeRemaining {
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+/* Animations */
+@keyframes wordFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+  }
+}
+
+/* Hover Effects */
+.wordItem:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .wordDisplay {
+    padding: 1.5rem;
+    margin: 0 1rem;
+  }
+  
+  .displayTitle {
+    font-size: 1.25rem;
+  }
+  
+  .wordsContainer {
+    gap: 0.75rem;
+  }
+  
+  .wordItem {
+    padding: 0.75rem 1rem;
+  }
+  
+  .wordText {
+    font-size: 1.1rem;
+  }
+  
+  .displayFooter {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .wordDisplay {
+    padding: 1rem;
+  }
+  
+  .layoutGrid .wordsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  
+  .wordItem {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .wordText {
+    font-size: 1rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .wordItem {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  .timeRemaining {
+    animation: none;
+  }
+  
+  .progressFill {
+    transition: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .wordDisplay {
+    background: #000;
+    border: 2px solid #fff;
+  }
+  
+  .wordItem {
+    background: #333;
+    border: 1px solid #fff;
+  }
+  
+  .progressBar {
+    background: #666;
+  }
+  
+  .progressFill {
+    background: #fff;
+  }
+}

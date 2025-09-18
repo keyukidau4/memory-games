@@ -1,0 +1,123 @@
+/* Memory Grid Styles */
+
+.memoryGrid {
+  display: grid;
+  gap: clamp(0.25rem, 1vw, 0.75rem);
+  padding: clamp(0.5rem, 2vw, 1rem);
+  background: var(--grid-bg, var(--bg-secondary));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  max-width: min(600px, 95vw);
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Grid size variations */
+.gridSmall {
+  max-width: min(300px, 90vw);
+  gap: clamp(0.375rem, 1.2vw, 0.75rem);
+}
+
+.gridMedium {
+  max-width: min(450px, 92vw);
+  gap: clamp(0.25rem, 1vw, 0.5rem);
+}
+
+.gridLarge {
+  max-width: min(600px, 95vw);
+  gap: clamp(0.2rem, 0.8vw, 0.375rem);
+}
+
+/* Grid cell */
+.gridCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-height: clamp(44px, 8vw, 80px);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+/* Disabled state */
+.gridDisabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .memoryGrid {
+    gap: clamp(0.2rem, 0.8vw, 0.375rem);
+    padding: clamp(0.4rem, 1.5vw, 0.75rem);
+  }
+
+  .gridSmall {
+    max-width: min(250px, 85vw);
+  }
+
+  .gridMedium {
+    max-width: min(350px, 88vw);
+  }
+
+  .gridLarge {
+    max-width: min(400px, 90vw);
+  }
+
+  .gridCell {
+    min-height: clamp(40px, 7vw, 60px);
+  }
+}
+
+@media (max-width: 480px) {
+  .memoryGrid {
+    gap: clamp(0.15rem, 0.6vw, 0.25rem);
+    padding: clamp(0.3rem, 1.2vw, 0.5rem);
+  }
+
+  .gridSmall {
+    max-width: min(200px, 80vw);
+  }
+
+  .gridMedium {
+    max-width: min(280px, 85vw);
+  }
+
+  .gridLarge {
+    max-width: min(320px, 88vw);
+  }
+
+  .gridCell {
+    min-height: clamp(36px, 6vw, 48px);
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .gridCell {
+    min-height: 48px;
+  }
+  
+  .memoryGrid {
+    gap: clamp(0.3rem, 1.2vw, 0.6rem);
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (orientation: landscape) and (max-height: 500px) {
+  .memoryGrid {
+    max-height: 80vh;
+    max-width: min(80vh, 95vw);
+  }
+  
+  .gridCell {
+    min-height: clamp(32px, 5vh, 48px);
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .memoryGrid {
+    border: 2px solid var(--text-primary, #000);
+  }
+}

@@ -1,0 +1,178 @@
+.soundButton {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  min-height: 80px;
+  padding: 12px;
+  border: 2px solid var(--border-color, #ddd);
+  border-radius: 12px;
+  background: var(--button-bg, #f8f9fa);
+  color: var(--text-color, #333);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  overflow: hidden;
+}
+
+.soundButton:hover:not(.disabled) {
+  background: var(--button-hover-bg, #e9ecef);
+  border-color: var(--border-hover-color, #adb5bd);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.soundButton:active:not(.disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.soundButton.playing {
+  background: var(--primary-color, #007bff);
+  color: white;
+  border-color: var(--primary-color, #007bff);
+  animation: pulse 0.6s ease-in-out infinite alternate;
+}
+
+.soundButton.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: var(--disabled-bg, #f5f5f5);
+  color: var(--disabled-text, #999);
+}
+
+.soundInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.waveformIcon {
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.frequencyLabel {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.playingIndicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 123, 255, 0.1);
+  border-radius: 10px;
+}
+
+.soundWave {
+  width: 30px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 2px;
+  animation: soundWave 0.8s ease-in-out infinite;
+}
+
+.soundWave::before,
+.soundWave::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+  animation: soundWave 0.8s ease-in-out infinite;
+}
+
+.soundWave::before {
+  left: -8px;
+  animation-delay: -0.2s;
+}
+
+.soundWave::after {
+  right: -8px;
+  animation-delay: 0.2s;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes soundWave {
+  0%, 100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(1.5);
+    opacity: 0.7;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .soundButton {
+    min-width: 60px;
+    min-height: 60px;
+    padding: 8px;
+  }
+  
+  .waveformIcon {
+    font-size: 16px;
+  }
+  
+  .frequencyLabel {
+    font-size: 10px;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .soundButton {
+    border-width: 3px;
+  }
+  
+  .soundButton.playing {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .soundButton {
+    transition: none;
+  }
+  
+  .soundButton:hover:not(.disabled) {
+    transform: none;
+  }
+  
+  .soundButton.playing {
+    animation: none;
+  }
+  
+  .soundWave,
+  .soundWave::before,
+  .soundWave::after {
+    animation: none;
+  }
+}

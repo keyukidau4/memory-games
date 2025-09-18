@@ -1,0 +1,494 @@
+/* Word Input Component Styles */
+
+.wordInput {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Size Variants */
+.inputSmall {
+  padding: 1.5rem;
+  max-width: 500px;
+}
+
+.inputMedium {
+  padding: 2rem;
+  max-width: 700px;
+}
+
+.inputLarge {
+  padding: 2.5rem;
+  max-width: 900px;
+}
+
+/* Mode Variants */
+.modeTyping .inputContainer {
+  margin-bottom: 1rem;
+}
+
+.modeSelection .selectionContainer {
+  margin-bottom: 2rem;
+}
+
+/* Header */
+.inputHeader {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.inputTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: #2c3e50;
+}
+
+.inputSmall .inputTitle {
+  font-size: 1.25rem;
+}
+
+.inputLarge .inputTitle {
+  font-size: 1.75rem;
+}
+
+.inputHint {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  margin-bottom: 0.5rem;
+}
+
+/* Typing Mode Styles */
+.inputForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.inputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputField {
+  width: 100%;
+  padding: 1rem 3rem 1rem 1rem;
+  font-size: 1.1rem;
+  border: 2px solid #e0e6ed;
+  border-radius: 12px;
+  background: white;
+  transition: all 0.3s ease;
+  outline: none;
+  font-family: inherit;
+}
+
+.inputSmall .inputField {
+  padding: 0.75rem 2.5rem 0.75rem 0.75rem;
+  font-size: 1rem;
+}
+
+.inputLarge .inputField {
+  padding: 1.25rem 3.5rem 1.25rem 1.25rem;
+  font-size: 1.2rem;
+}
+
+.inputField:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.inputField.neutral {
+  border-color: #e0e6ed;
+}
+
+.inputField.valid {
+  border-color: #27ae60;
+  background: rgba(39, 174, 96, 0.05);
+}
+
+.inputField.invalid {
+  border-color: #e74c3c;
+  background: rgba(231, 76, 60, 0.05);
+}
+
+.inputField.inputDisabled {
+  background: #f8f9fa;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+.clearButton {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #95a5a6;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  transition: all 0.2s ease;
+}
+
+.clearButton:hover:not(:disabled) {
+  background: #7f8c8d;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.clearButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.inputHelpText {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* Selection Mode Styles */
+.selectionContainer {
+  width: 100%;
+}
+
+.selectionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.selectionButton {
+  padding: 0.75rem 1rem;
+  background: white;
+  border: 2px solid #e0e6ed;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.selectionButton:hover:not(:disabled) {
+  border-color: #3498db;
+  background: rgba(52, 152, 219, 0.05);
+  transform: translateY(-1px);
+}
+
+.selectionButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.selectionButton.selectionSelected {
+  background: #3498db;
+  border-color: #3498db;
+  color: white;
+  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
+.selectionButton.selectionSelected:hover:not(:disabled) {
+  background: #2980b9;
+  border-color: #2980b9;
+}
+
+/* Actions */
+.inputActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.submitButton {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2980b9, #1f5f8b);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.submitButton:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.clearAllButton {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  color: #7f8c8d;
+  border: 2px solid #bdc3c7;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clearAllButton:hover:not(:disabled) {
+  border-color: #95a5a6;
+  color: #2c3e50;
+  background: rgba(149, 165, 166, 0.1);
+}
+
+.clearAllButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Validation */
+.validationContainer {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.validationMessage {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.validationValid {
+  background: rgba(39, 174, 96, 0.1);
+  color: #27ae60;
+  border: 1px solid rgba(39, 174, 96, 0.3);
+}
+
+.validationInvalid {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+  border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.validationNeutral {
+  background: rgba(52, 152, 219, 0.1);
+  color: #3498db;
+  border: 1px solid rgba(52, 152, 219, 0.3);
+}
+
+/* Preview */
+.previewContainer {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  border: 1px solid #e0e6ed;
+}
+
+.previewLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.75rem;
+}
+
+.previewWords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.previewWord {
+  padding: 0.4rem 0.8rem;
+  background: #ecf0f1;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #2c3e50;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.previewWord.previewCorrect {
+  background: rgba(39, 174, 96, 0.1);
+  color: #27ae60;
+  border-color: rgba(39, 174, 96, 0.3);
+}
+
+.previewWord.previewIncorrect {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+  border-color: rgba(231, 76, 60, 0.3);
+}
+
+.accuracyStats {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.statCorrect {
+  color: #27ae60;
+}
+
+.statIncorrect {
+  color: #e74c3c;
+}
+
+.statMissed {
+  color: #f39c12;
+}
+
+/* Animations */
+.inputSubmitting {
+  animation: submitPulse 0.6s ease-out;
+}
+
+@keyframes submitPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .wordInput {
+    padding: 1.5rem;
+    margin: 0 1rem;
+  }
+  
+  .inputTitle {
+    font-size: 1.25rem;
+  }
+  
+  .selectionGrid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0.5rem;
+  }
+  
+  .inputActions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .submitButton,
+  .clearAllButton {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wordInput {
+    padding: 1rem;
+  }
+  
+  .selectionGrid {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  }
+  
+  .selectionButton {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+    min-height: 40px;
+  }
+  
+  .previewWords {
+    gap: 0.25rem;
+  }
+  
+  .previewWord {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .inputField,
+  .selectionButton,
+  .submitButton,
+  .clearAllButton,
+  .previewWord {
+    transition: none;
+  }
+  
+  .submitButton:hover:not(:disabled) {
+    transform: none;
+  }
+  
+  .selectionButton:hover:not(:disabled) {
+    transform: none;
+  }
+  
+  .inputSubmitting {
+    animation: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .wordInput {
+    background: #fff;
+    border: 2px solid #000;
+  }
+  
+  .inputField {
+    border-color: #000;
+  }
+  
+  .inputField.valid {
+    background: #e8f5e8;
+  }
+  
+  .inputField.invalid {
+    background: #ffeaea;
+  }
+  
+  .selectionButton {
+    border-color: #000;
+  }
+  
+  .selectionButton.selectionSelected {
+    background: #000;
+    color: #fff;
+  }
+  
+  .submitButton {
+    background: #000;
+  }
+}

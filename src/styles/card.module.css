@@ -1,0 +1,183 @@
+/* Card component styles with flip animations */
+
+.card {
+  perspective: 1000px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--transition-fast);
+}
+
+.card:hover:not(.cardDisabled) {
+  transform: scale(1.05);
+}
+
+.card:active:not(.cardDisabled) {
+  transform: scale(0.95);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+}
+
+.cardFlipped .cardInner {
+  transform: rotateY(180deg);
+}
+
+.cardBack,
+.cardFront {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.cardBack {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  color: white;
+}
+
+.cardFront {
+  background-color: var(--bg-primary);
+  transform: rotateY(180deg);
+}
+
+.cardBackPattern {
+  font-size: 2rem;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cardImage {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+/* Card sizes */
+.cardSmall {
+  width: 60px;
+  height: 60px;
+}
+
+.cardSmall .cardBackPattern {
+  font-size: 1.2rem;
+}
+
+.cardMedium {
+  width: 80px;
+  height: 80px;
+}
+
+.cardMedium .cardBackPattern {
+  font-size: 1.8rem;
+}
+
+.cardLarge {
+  width: 100px;
+  height: 100px;
+}
+
+.cardLarge .cardBackPattern {
+  font-size: 2.4rem;
+}
+
+/* Card states */
+.cardMatched .cardBack,
+.cardMatched .cardFront {
+  border-color: var(--color-success);
+  box-shadow: 0 0 0 2px var(--color-success), var(--shadow-sm);
+}
+
+.cardMatched .cardFront {
+  background-color: rgba(34, 197, 94, 0.1);
+}
+
+.cardDisabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.cardDisabled:hover {
+  transform: none;
+}
+
+/* Animation for matching feedback */
+@keyframes matchPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.cardMatched {
+  animation: matchPulse 0.5s ease-in-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cardSmall {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .cardMedium {
+    width: 65px;
+    height: 65px;
+  }
+  
+  .cardLarge {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .cardBackPattern {
+    font-size: 1.5rem;
+  }
+  
+  .cardSmall .cardBackPattern {
+    font-size: 1rem;
+  }
+  
+  .cardMedium .cardBackPattern {
+    font-size: 1.3rem;
+  }
+  
+  .cardLarge .cardBackPattern {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cardSmall {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .cardMedium {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .cardLarge {
+    width: 70px;
+    height: 70px;
+  }
+}

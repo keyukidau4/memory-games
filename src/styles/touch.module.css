@@ -1,0 +1,399 @@
+/* Touch-friendly interaction styles */
+
+/* Base touch target sizing */
+.touchTarget {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.touchTargetLarge {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.touchTargetXLarge {
+  min-height: 56px;
+  min-width: 56px;
+}
+
+/* Mobile-optimized touch targets */
+.mobileTouch {
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Touch feedback animations */
+.touchFeedback {
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.touchFeedback:active {
+  transform: scale(0.95);
+}
+
+/* Game-specific touch targets */
+.gameButton {
+  min-height: 48px;
+  min-width: 48px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-primary);
+  background-color: var(--bg-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.gameButton::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.gameButton:active::before {
+  width: 100%;
+  height: 100%;
+}
+
+/* Enhanced game button for mobile */
+.gameButtonMobile {
+  min-height: 52px;
+  min-width: 52px;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--border-primary);
+  background-color: var(--bg-secondary);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.gameButtonMobile:active {
+  transform: scale(0.92);
+  background-color: var(--bg-tertiary);
+  border-color: var(--color-primary);
+}
+
+/* Memory card touch interactions */
+.memoryCardTouch {
+  min-height: 60px;
+  min-width: 60px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.memoryCardTouch:active {
+  transform: scale(0.95);
+}
+
+/* Sequence button touch interactions */
+.sequenceButtonTouch {
+  min-height: 50px;
+  min-width: 50px;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  position: relative;
+}
+
+.sequenceButtonTouch:active {
+  transform: scale(0.9);
+}
+
+/* Color button touch interactions */
+.colorButtonTouch {
+  min-height: 48px;
+  min-width: 48px;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.colorButtonTouch:active {
+  transform: scale(0.92);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Sound button touch interactions */
+.soundButtonTouch {
+  min-height: 52px;
+  min-width: 52px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.soundButtonTouch:active {
+  transform: scale(0.88);
+}
+
+/* Pattern box touch interactions */
+.patternBoxTouch {
+  min-height: 46px;
+  min-width: 46px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.patternBoxTouch:active {
+  transform: scale(0.93);
+}
+
+/* Input field touch optimizations */
+.touchInput {
+  min-height: 48px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-base);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-primary);
+  background-color: var(--bg-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.touchInput:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(100, 108, 255, 0.2);
+}
+
+/* Navigation button touch styles */
+.navButtonTouch {
+  min-height: 44px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  background-color: var(--color-primary);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.navButtonTouch:active {
+  transform: scale(0.98);
+  background-color: var(--color-primary-hover);
+}
+
+/* Control button touch styles */
+.controlButtonTouch {
+  min-height: 40px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-primary);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.controlButtonTouch:active {
+  transform: scale(0.96);
+  background-color: var(--bg-tertiary);
+}
+
+/* Disabled state for touch elements */
+.touchDisabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Touch-specific media queries */
+@media (hover: none) and (pointer: coarse) {
+  /* Ensure all interactive elements meet touch target requirements */
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [tabindex="0"] {
+    min-height: 44px;
+  }
+  
+  /* Remove hover effects on touch devices */
+  .gameButton:hover,
+  .memoryCardTouch:hover,
+  .sequenceButtonTouch:hover,
+  .colorButtonTouch:hover,
+  .soundButtonTouch:hover,
+  .patternBoxTouch:hover {
+    transform: none;
+    background-color: inherit;
+    border-color: inherit;
+  }
+  
+  /* Enhanced active states for touch */
+  .gameButton:active {
+    background-color: var(--bg-tertiary);
+  }
+  
+  /* Improve touch feedback timing */
+  .touchFeedback,
+  .gameButton,
+  .memoryCardTouch,
+  .sequenceButtonTouch,
+  .colorButtonTouch,
+  .soundButtonTouch,
+  .patternBoxTouch {
+    transition-duration: 0.1s;
+  }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+  .gameButton,
+  .touchInput,
+  .navButtonTouch,
+  .controlButtonTouch {
+    border-width: 3px;
+  }
+  
+  .gameButton:active,
+  .navButtonTouch:active,
+  .controlButtonTouch:active {
+    border-color: var(--text-primary);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .touchFeedback,
+  .gameButton,
+  .memoryCardTouch,
+  .sequenceButtonTouch,
+  .colorButtonTouch,
+  .soundButtonTouch,
+  .patternBoxTouch,
+  .touchInput,
+  .navButtonTouch,
+  .controlButtonTouch {
+    transition: none;
+  }
+  
+  .touchFeedback:active,
+  .gameButton:active,
+  .memoryCardTouch:active,
+  .sequenceButtonTouch:active,
+  .colorButtonTouch:active,
+  .soundButtonTouch:active,
+  .patternBoxTouch:active,
+  .navButtonTouch:active,
+  .controlButtonTouch:active {
+    transform: none;
+  }
+  
+  .gameButton::before {
+    display: none;
+  }
+}
+
+/* Landscape orientation on mobile devices */
+@media (orientation: landscape) and (max-height: 500px) {
+  .touchTarget,
+  .touchTargetLarge {
+    min-height: 40px;
+    min-width: 40px;
+  }
+  
+  .gameButton {
+    min-height: 42px;
+    min-width: 42px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 320px) {
+  .touchTarget {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .touchTargetLarge {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  .touchTargetXLarge {
+    min-height: 52px;
+    min-width: 52px;
+  }
+  
+  .mobileTouch,
+  .gameButtonMobile {
+    min-height: 48px;
+    min-width: 48px;
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Extra responsive touch adjustments */
+@media (max-width: 375px) {
+  /* iPhone SE and similar small screens */
+  .gameButton,
+  .gameButtonMobile {
+    font-size: var(--font-size-sm);
+  }
+  
+  .memoryCardTouch,
+  .sequenceButtonTouch,
+  .colorButtonTouch,
+  .soundButtonTouch,
+  .patternBoxTouch {
+    min-height: 46px;
+    min-width: 46px;
+  }
+}
+
+/* Large touch screens (tablets) */
+@media (min-width: 768px) and (hover: none) and (pointer: coarse) {
+  .touchTarget {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  
+  .touchTargetLarge {
+    min-height: 56px;
+    min-width: 56px;
+  }
+  
+  .touchTargetXLarge {
+    min-height: 64px;
+    min-width: 64px;
+  }
+  
+  .gameButton,
+  .gameButtonMobile {
+    min-height: 56px;
+    min-width: 56px;
+  }
+}

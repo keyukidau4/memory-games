@@ -1,0 +1,379 @@
+/* Trend Analysis Styles */
+.trend-analysis {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.trend-analysis.insufficient-data {
+  text-align: center;
+  color: var(--color-text-secondary);
+  padding: var(--spacing-xl);
+}
+
+.trend-analysis h4 {
+  margin: 0 0 var(--spacing-lg) 0;
+  color: var(--color-text-primary);
+  font-size: 1.3rem;
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: var(--spacing-sm);
+}
+
+.data-count {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-sm);
+  background: var(--color-background);
+  border-radius: var(--border-radius);
+  font-weight: 600;
+}
+
+/* Trend Overview */
+.trend-overview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--color-background);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+}
+
+.trend-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.trend-icon {
+  font-size: 2rem;
+}
+
+.trend-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.trend-label {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.trend-strength {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+/* Consistency Score */
+.consistency-score {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 200px;
+}
+
+.consistency-label {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.consistency-bar {
+  width: 100%;
+  height: 20px;
+  background: var(--color-border-light);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.consistency-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.consistency-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-align: center;
+  margin-top: var(--spacing-xs);
+}
+
+/* Trend Metrics */
+.trend-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-lg);
+  background: var(--color-background);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.metric-value.warning {
+  color: var(--color-warning);
+}
+
+.metric-value.good {
+  color: var(--color-success);
+}
+
+.metric-description {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* Trend Insights */
+.trend-insights {
+  margin-bottom: var(--spacing-xl);
+}
+
+.trend-insights h5 {
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.insight-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+}
+
+.insight-label {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.insight-value {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Improvement Areas */
+.improvement-areas {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: var(--color-warning-light);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-warning);
+}
+
+.improvement-label {
+  display: block;
+  font-weight: 600;
+  color: var(--color-warning-dark);
+  margin-bottom: var(--spacing-sm);
+}
+
+.improvement-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.improvement-tag {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--color-warning);
+  color: white;
+  border-radius: var(--border-radius);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Trend Recommendations */
+.trend-recommendations {
+  margin-bottom: var(--spacing-lg);
+}
+
+.trend-recommendations h5 {
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--color-text-primary);
+  font-size: 1.1rem;
+}
+
+.recommendations-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recommendation-item {
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  background: var(--color-success-light);
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--color-success);
+  color: var(--color-success-dark);
+  position: relative;
+}
+
+.recommendation-item::before {
+  content: "💡";
+  position: absolute;
+  left: var(--spacing-sm);
+  top: var(--spacing-md);
+}
+
+.recommendation-item {
+  padding-left: calc(var(--spacing-lg) + 20px);
+}
+
+/* Trend Summary */
+.trend-summary {
+  text-align: center;
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.summary-text {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .trend-analysis {
+    padding: var(--spacing-md);
+  }
+
+  .trend-overview {
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    text-align: center;
+  }
+
+  .trend-indicator {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .consistency-score {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .trend-metrics {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .metric-item {
+    padding: var(--spacing-md);
+  }
+
+  .metric-value {
+    font-size: 1.3rem;
+  }
+
+  .insights-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  .insight-item {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    text-align: center;
+  }
+
+  .improvement-tags {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .trend-overview {
+    padding: var(--spacing-md);
+  }
+
+  .trend-icon {
+    font-size: 1.5rem;
+  }
+
+  .trend-label {
+    font-size: 1rem;
+  }
+
+  .consistency-bar {
+    height: 16px;
+  }
+
+  .metric-value {
+    font-size: 1.2rem;
+  }
+
+  .recommendation-item {
+    padding: var(--spacing-sm);
+    padding-left: calc(var(--spacing-md) + 20px);
+    font-size: 0.9rem;
+  }
+}
+
+/* Animation for trend changes */
+@keyframes trendChange {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.trend-indicator {
+  animation: trendChange 0.5s ease-out;
+}
+
+/* Consistency bar animation */
+@keyframes fillBar {
+  0% {
+    width: 0%;
+  }
+}
+
+.consistency-fill {
+  animation: fillBar 1s ease-out;
+}

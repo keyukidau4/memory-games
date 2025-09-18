@@ -1,0 +1,5 @@
+/* Import global styles */
+@import './styles/globals.css';
+@import './styles/responsive.module.css';
+@import './styles/touch.module.css';
+@import './styles/accessibility.module.css';

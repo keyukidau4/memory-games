@@ -1,0 +1,310 @@
+/* PatternBox component styles with highlight animations */
+
+.patternBox {
+  position: relative;
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--transition-fast);
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.patternBox:hover:not(.boxDisabled):not(.boxInactive) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.patternBox:active:not(.boxDisabled):not(.boxInactive) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.patternBox:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.boxInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+}
+
+.boxContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.boxIndicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-muted);
+  transition: all var(--transition-fast);
+}
+
+/* Highlight animation */
+.boxHighlighted {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  border-color: var(--color-primary);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), var(--shadow-lg);
+  animation: patternHighlight var(--highlight-duration, 600ms) ease-in-out;
+}
+
+.boxHighlighted .boxIndicator {
+  background-color: white;
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.boxHighlighted::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  animation: patternRipple var(--highlight-duration, 600ms) ease-out;
+  border-radius: inherit;
+}
+
+/* Box sizes */
+.boxSmall {
+  width: 60px;
+  height: 60px;
+}
+
+.boxSmall .boxIndicator {
+  width: 15px;
+  height: 15px;
+}
+
+.boxMedium {
+  width: 80px;
+  height: 80px;
+}
+
+.boxMedium .boxIndicator {
+  width: 20px;
+  height: 20px;
+}
+
+.boxLarge {
+  width: 100px;
+  height: 100px;
+}
+
+.boxLarge .boxIndicator {
+  width: 25px;
+  height: 25px;
+}
+
+/* Box states */
+.boxInactive {
+  background: linear-gradient(135deg, var(--color-muted), var(--color-muted-hover));
+  border-color: var(--color-muted);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.boxInactive .boxIndicator {
+  background-color: var(--color-muted-hover);
+}
+
+.boxInactive:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+  border-color: var(--color-muted);
+}
+
+.boxDisabled {
+  background: linear-gradient(135deg, var(--color-muted), var(--color-muted-hover));
+  border-color: var(--color-muted);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.boxDisabled .boxIndicator {
+  background-color: var(--color-muted-hover);
+}
+
+.boxDisabled:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+  border-color: var(--color-muted);
+}
+
+/* Animations */
+@keyframes patternHighlight {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 rgba(59, 130, 246, 0.6), var(--shadow-sm);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.8), var(--shadow-lg);
+  }
+  100% {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), var(--shadow-lg);
+  }
+}
+
+@keyframes patternRipple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Click feedback animation */
+.patternBox:active:not(.boxDisabled):not(.boxInactive) .boxIndicator {
+  animation: clickFeedback 0.15s ease-out;
+}
+
+@keyframes clickFeedback {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/* Sequential highlighting effect for pattern display */
+.boxHighlighted {
+  animation-delay: 0ms;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .boxSmall {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .boxSmall .boxIndicator {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .boxMedium {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .boxMedium .boxIndicator {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .boxLarge {
+    width: 85px;
+    height: 85px;
+  }
+  
+  .boxLarge .boxIndicator {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .boxSmall {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .boxSmall .boxIndicator {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .boxMedium {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .boxMedium .boxIndicator {
+    width: 15px;
+    height: 15px;
+  }
+  
+  .boxLarge {
+    width: 75px;
+    height: 75px;
+  }
+  
+  .boxLarge .boxIndicator {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .patternBox {
+    border-width: 3px;
+  }
+  
+  .boxHighlighted {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+  }
+  
+  .boxIndicator {
+    border: 2px solid var(--text-primary);
+  }
+  
+  .boxHighlighted .boxIndicator {
+    border-color: white;
+    background-color: white;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .patternBox {
+    transition: none;
+  }
+  
+  .boxHighlighted {
+    animation: none;
+    transform: scale(1.02);
+  }
+  
+  .boxHighlighted::before {
+    animation: none;
+  }
+  
+  .boxIndicator {
+    transition: none;
+  }
+}
+
+/* Focus and accessibility improvements */
+.patternBox[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--color-success), var(--color-success-hover));
+  border-color: var(--color-success);
+}
+
+.patternBox[aria-pressed="true"] .boxIndicator {
+  background-color: white;
+  transform: scale(1.1);
+}
